@@ -1,1 +1,26 @@
+name: Build ESP32-S3
+on:
+  workflow_dispatch:   # Cho phép bấm nút chạy thủ công
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Cai core ESP32 va thu vien
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "Adafruit GFX Library" "Adafruit ST7735 and ST7789 Library" "Adafruit BusIO"
+      - name: Bien dich
+        run: >
+          arduino-cli compile
+          --fqbn "esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,PartitionScheme=default_16MB,CDCOnBoot=cdc"
+          --output-dir build test_lcd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: build/*.bin
