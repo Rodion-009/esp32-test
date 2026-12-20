@@ -18,7 +18,7 @@ jobs:
       - name: Bien dich
         run: >
           arduino-cli compile
-          --fqbn "esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,PartitionScheme=default_16MB,CDCOnBoot=cdc"
+          --fqbn "esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,CDCOnBoot=cdc"
           --output-dir build test_lcd
       - uses: actions/upload-artifact@v4
         with:
